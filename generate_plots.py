@@ -79,3 +79,87 @@ def plot_scatter(
     ax.set_title("Sensor Temperature Readings over Time")
     ax.legend()
     return None
+
+
+# Create plot_histograms(sensor_a, sensor_b, timestamps, ax) that draws
+# the histogram from the notebook onto the given Axes object.
+# NumPy-style docstring. Modifies ax in place, returns None.
+def plot_histogram(
+    sensor_a: np.ndarray, sensor_b: np.ndarray, timestamps: np.ndarray, ax: Axes
+) -> None:
+    """Draw overlaid sensor histograms on a provided axes.
+
+    Parameters
+    ----------
+    sensor_a : numpy.ndarray
+        Sensor A temperature readings in degrees Celsius, shape (200,).
+    sensor_b : numpy.ndarray
+        Sensor B temperature readings in degrees Celsius, shape (200,).
+    timestamps : numpy.ndarray
+        Timestamp values in seconds, shape (200,). Included for API consistency
+        with other plotting functions and not used in this histogram.
+    ax : matplotlib.axes.Axes
+        Existing Axes object to modify in place.
+
+    Returns
+    -------
+    None
+        This function modifies ``ax`` directly and does not return a value.
+    """
+    ax.hist(sensor_a, bins=30, alpha=0.5, color="blue", label="Sensor A")
+    ax.hist(sensor_b, bins=30, alpha=0.5, color="orange", label="Sensor B")
+
+    mean_a = np.mean(sensor_a)
+    mean_b = np.mean(sensor_b)
+    ax.axvline(mean_a, color="blue", linestyle="--", linewidth=2, label="Sensor A mean")
+    ax.axvline(
+        mean_b, color="orange", linestyle="--", linewidth=2, label="Sensor B mean"
+    )
+
+    ax.set_xlabel("Temperature (C)")
+    ax.set_ylabel("Count")
+    ax.set_title("Temperature Distributions: Sensor A vs Sensor B")
+    ax.legend()
+    return None
+
+# Create plot_boxplots(sensor_a, sensor_b, timestamps, ax) that draws
+# the box plot from the notebook onto the given Axes object.
+# NumPy-style docstring. Modifies ax in place, returns None.
+def plot_boxplot(
+    sensor_a: np.ndarray, sensor_b: np.ndarray, timestamps: np.ndarray, ax: Axes
+) -> None:
+    """Draw a side-by-side box plot of sensor temperatures on a provided axes.
+
+    Parameters
+    ----------
+    sensor_a : numpy.ndarray
+        Sensor A temperature readings in degrees Celsius, shape (200,).
+    sensor_b : numpy.ndarray
+        Sensor B temperature readings in degrees Celsius, shape (200,).
+    timestamps : numpy.ndarray
+        Timestamp values in seconds, shape (200,). Included for API consistency
+        with other plotting functions and not used in this box plot.
+    ax : matplotlib.axes.Axes
+        Existing Axes object to modify in place.
+
+    Returns
+    -------
+    None
+        This function modifies ``ax`` directly and does not return a value.
+    """
+    ax.boxplot([sensor_a, sensor_b])
+    ax.set_xticks([1, 2], ["Sensor A", "Sensor B"])
+    ax.set_ylabel("Temperature (deg C)")
+    ax.set_title("Sensor Temperature Distributions (Box Plot)")
+
+    overall_mean = np.mean(np.concatenate([sensor_a, sensor_b]))
+    ax.axhline(
+        overall_mean,
+        color="gray",
+        linestyle="--",
+        linewidth=1.5,
+        label="Overall mean",
+    )
+    ax.legend()
+    return None
+
