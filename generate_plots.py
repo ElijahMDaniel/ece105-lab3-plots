@@ -14,6 +14,7 @@ Usage
 # Use NumPy-style docstring with Parameters and Returns sections.
 
 import numpy as np
+from matplotlib.axes import Axes
 
 
 def generate_data(seed):
@@ -44,3 +45,37 @@ def generate_data(seed):
     timestamps = rng.uniform(low=0.0, high=10.0, size=n_readings)
 
     return sensor_a, sensor_b, timestamps
+
+# Create plot_scatter(sensor_a, sensor_b, timestamps, ax) that draws
+# the scatter plot from the notebook onto the given Axes object.
+# NumPy-style docstring. Modifies ax in place, returns None.
+def plot_scatter(
+    sensor_a: np.ndarray, sensor_b: np.ndarray, timestamps: np.ndarray, ax: Axes
+) -> None:
+    """Draw a scatter plot of both sensors versus time on a provided axes.
+
+    Parameters
+    ----------
+    sensor_a : numpy.ndarray
+        Sensor A temperature readings in degrees Celsius, shape (200,).
+    sensor_b : numpy.ndarray
+        Sensor B temperature readings in degrees Celsius, shape (200,).
+    timestamps : numpy.ndarray
+        Timestamp values in seconds corresponding to each reading, shape (200,).
+    ax : matplotlib.axes.Axes
+        Existing Axes object to modify in place.
+
+    Returns
+    -------
+    None
+        This function modifies ``ax`` directly and does not return a value.
+    """
+    ax.scatter(timestamps, sensor_a, color="blue", alpha=0.7, s=28, label="Sensor A")
+    ax.scatter(
+        timestamps, sensor_b, color="orange", alpha=0.7, s=28, label="Sensor B"
+    )
+    ax.set_xlabel("Time (s)")
+    ax.set_ylabel("Temperature (C)")
+    ax.set_title("Sensor Temperature Readings over Time")
+    ax.legend()
+    return None
